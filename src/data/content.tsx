@@ -44,6 +44,13 @@ export type CommunityItem = {
 
 export const projects: Project[] = [
   {
+    title: "Savvix AI",
+    description:
+      "Savvix is a SaaS spend audit platform for founder-led agencies that connects to their identity provider, bank data, and uploaded documents to automatically identify software waste, overpayments, ghost accounts, and redundant tools — then generates a prioritized report with specific savings recommendations and a short gap.",
+    link: "https://savvix.ai/",
+    tags: ["React", "Next.js", "TypeScript", "Recharts", "Supabase"],
+  },
+  {
     title: "Savvix AI National SMB Benchmarking Initiative",
     description:
       "Built a benchmarking platform that helps $1M–$20M businesses assess SaaS visibility and operating patterns. Features a 3–5 minute anonymized survey, personalized Savvix Spend Clarity Score™, peer benchmarking insights, and a live dashboard that updates as participation grows.",
