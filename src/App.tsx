@@ -1,13 +1,13 @@
+import CommunityArt from "./components/Community/CommunityArt";
 import CommunityContent from "./components/Community/CommunityContent";
+import CreativeArt from "./components/Creative/CreativeArt";
 import CreativeContent from "./components/Creative/CreativeContent";
+import EngineerArt from "./components/Engineer/EngineerArt";
 import EngineerContent from "./components/Engineer/EngineerContent";
 import Home from "./components/Perspective/Home";
 import PerspectiveArt from "./components/Perspective/PerspectiveArt";
 import PerspectiveSpread from "./components/Perspective/PerspectiveSpread";
 import PortfolioShell from "./components/Shell/PortfolioShell";
-import courtPhoto from "./assets/art/court.webp";
-import handsPhoto from "./assets/art/hands.webp";
-import turntablePhoto from "./assets/art/turntable.webp";
 import { community, experiments, projects, timeline } from "./data/content";
 import { perspectives } from "./data/perspectives";
 import { usePerspective } from "./hooks/usePerspective";
@@ -28,11 +28,9 @@ function App() {
         <PerspectiveSpread
           perspective={perspectives.engineer}
           art={
-            <PerspectiveArt
-              variant="engineer"
-              photo={courtPhoto}
-              caption="Sport · Concept imagery"
-            />
+            <PerspectiveArt variant="engineer">
+              <EngineerArt />
+            </PerspectiveArt>
           }
         >
           <EngineerContent
@@ -47,11 +45,9 @@ function App() {
         <PerspectiveSpread
           perspective={perspectives.creative}
           art={
-            <PerspectiveArt
-              variant="creative"
-              photo={turntablePhoto}
-              caption="Music · Concept imagery"
-            />
+            <PerspectiveArt variant="creative">
+              <CreativeArt />
+            </PerspectiveArt>
           }
         >
           <CreativeContent experiments={experiments} />
@@ -61,11 +57,9 @@ function App() {
         <PerspectiveSpread
           perspective={perspectives.community}
           art={
-            <PerspectiveArt
-              variant="community"
-              photo={handsPhoto}
-              caption="Connection · Concept imagery"
-            />
+            <PerspectiveArt variant="community">
+              <CommunityArt />
+            </PerspectiveArt>
           }
         >
           <CommunityContent community={community} />

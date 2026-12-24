@@ -24,9 +24,9 @@ One cohesive experience with four states. The common shell remains available in 
 | State | Headline (draft) | Content | Visual treatment |
 |---|---|---|---|
 | Home | Aisha / Jackson. | Short introduction; current role; three perspective links | Cream + persimmon; portrait in arched crop with overlapping forms |
-| Engineer | I build / things. | Career and selected builds (two in-page controls) | Deep cobalt + warm yellow; angular image offset with orbital outline |
-| Creative | What / if? | Personal experiments and passion projects | Rust + golden accent; arched visual crop; warm editorial character |
-| Community Builder | We go / further. | Organizations, roles and short descriptions | Forest green + muted golden accent; softer art treatment |
+| Engineer | I build / things. | Career and selected builds (two in-page controls) | Deep cobalt + warm yellow; angular Editorial Names card offset with orbital outline |
+| Creative | What / if? | Personal experiments and passion projects | Rust + golden accent; "Ideas in motion" card with an arched crop; warm editorial character |
+| Community Builder | We go / further. | Organizations, roles and short descriptions | Forest green + muted golden accent; Personal Imprint card with a soft curved corner |
 
 - Masthead: recognizable AJ mark and name (returns home), LinkedIn and contact.
 - Perspective navigation: three equally weighted visible choices. Active state indicated by accent underline, text treatment and accessible state, not color alone.
@@ -85,10 +85,15 @@ Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64px (fluid where useful).
 
 Pair of intersecting elliptical outlines is the signature motif; can become simple AJ mark, not yet a finalized logo.
 
-- Left: large cropped orbit/shape, one accent-colored fill and fine outline, with one photo. Composition shifts between modes.
+- Left: large cropped orbit/shape, one accent-colored fill and fine outline, with one photo or typographic composition. Composition shifts between modes.
 - Right: at most two oversized, cropped outline arcs near outer/bottom edge at ~10–25% opacity. Never cover reading area with a solid shape or high-contrast graphic.
 - Home portrait is Aisha's existing portfolio portrait; reuse original local asset in repository.
-- Other prototype visuals (sports court, record/audio setup, hands making art) are illustrative, not project screenshots or evidence of volunteer activities. Replace with owned/licensed photography, original project visuals, or intentional abstract art as desired before release. Do not invent a likeness or use unrelated people as Aisha.
+- Engineer, "Editorial Names": U.S. Soccer, Warner Bros. Discovery, Nike and Oregon Labs as styled text on a cream card in the surface color. Never use or recreate company logos. Decorative for assistive technology, because the Career list names the same companies.
+- Community, "Personal Imprint": "Mentorship. Representation. Access." on a surface-colored card, with the middle word in accent italic. It states values and does not repeat organization names.
+- Creative, "Ideas in motion": "IDEAS" in cream and "in motion." in accent italic, on a surface-colored card with the arched crop. Staggered lines and trailing arcs suggest movement. It should read as finished artwork, not a placeholder, and may later be replaced by original artwork from personal projects.
+- Typographic artwork is live HTML text in the existing display, expressive and body fonts, using only semantic color tokens. Size it relative to its frame (container units) so proportions hold at every width. All artwork shares the same frame proportions.
+- No visible captions beneath artwork. Decorative images use empty alternative text.
+- Do not invent a likeness or use unrelated people as Aisha.
 - Future personal photoshoot: consistent crops/light, varied styling to complement perspectives. Optional post-launch enhancement.
 - No unlicensed Pinterest assets, brand logos as decoration, excessive stickers, synthetic stock-photo grids or unnecessary badges.
 
@@ -199,6 +204,6 @@ Place this file in your existing portfolio repository (for example docs/design/a
 
 - Final verbatim copy and which builds to retain are pending; visual redesign can proceed with existing content.
 - Visual signature is a working motif, not approved standalone logo.
-- Photography beyond existing portrait is illustrative; select owned/licensed launch visuals. Photoshoot can happen later.
+- No illustrative photography remains. The Creative artwork may be replaced when personal projects have their own visuals. Photoshoot can happen later.
 - Final mobile layout and type scale require real-browser review. Mobile concept is a design aid, not verified production responsive behavior.
 - Repository stack, hosting and implementation details have not been inspected in this design phase. Phase 0 resolves these before coding.
