@@ -204,17 +204,14 @@
   color: var(--aj-accent);
 }
 
-/* Each variant places one accent shape, one photo and one orbit. */
+/* Each variant places one accent shape, one framed composition and one orbit. */
 .art {
-  margin: 36px 0 0;
-}
-
-.art-stage {
   position: relative;
   aspect-ratio: 3 / 2;
+  margin-top: 36px;
 }
 
-.art-stage > * {
+.art > * {
   position: absolute;
 }
 
@@ -231,17 +228,31 @@
   border: 1.5px solid var(--aj-accent);
 }
 
-.art-photo {
-  height: auto;
+.art-frame {
+  container-type: inline-size;
+  aspect-ratio: 674 / 444;
+  overflow: hidden;
 }
 
-.art figcaption {
-  margin-top: 12px;
-  color: var(--aj-muted);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+/* Lettering is sized in cqw so it keeps its proportions as the frame scales. */
+.art-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  white-space: nowrap;
+}
+
+.art-card > * {
+  position: relative;
+}
+
+.art-card::before {
+  content: "";
+  position: absolute;
+  border: 1px solid;
+  border-radius: 50%;
 }
 
 .art-engineer .art-accent {
@@ -255,7 +266,7 @@
   transform: rotate(-14deg);
 }
 
-.art-engineer .art-photo {
+.art-engineer .art-frame {
   top: 6%;
   left: 14%;
   width: 82%;
@@ -271,7 +282,7 @@
   transform: rotate(22deg);
 }
 
-.art-creative .art-photo {
+.art-creative .art-frame {
   top: 9%;
   left: 10%;
   width: 85%;
@@ -287,11 +298,100 @@
   inset: 0 0 0 31%;
 }
 
-.art-community .art-photo {
+.art-community .art-frame {
   top: 5%;
   left: 10%;
   width: 86%;
   border-radius: 50% 5px 5px 5px / 36% 5px 5px 5px;
+}
+
+.art-engineer .art-card {
+  padding-inline: 10cqw 6cqw;
+  background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--aj-surface) 14%, transparent) 0.7px,
+      transparent 1px
+    )
+    0 0 / 8px 8px var(--aj-text);
+  color: var(--aj-surface);
+  font-size: 15cqw;
+}
+
+.art-engineer .art-card::before {
+  inset: 16% -18% -34% 42%;
+  opacity: 0.22;
+}
+
+.art-name-plain {
+  margin-top: 3cqw;
+  padding-top: 3.5cqw;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  font-size: 6.4cqw;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.art-name-pair {
+  display: flex;
+  align-items: baseline;
+  gap: 4.5cqw;
+  margin-top: 3.5cqw;
+}
+
+.art-name-pair .headline-expressive {
+  font-size: 10.5cqw;
+}
+
+/* Staggered lines and two trailing arcs suggest movement. */
+.art-creative .art-card {
+  padding: 5cqw 0 0 20cqw;
+  background: var(--aj-surface);
+  color: var(--aj-text);
+  font-size: 21cqw;
+}
+
+.art-creative .art-card::before,
+.art-creative .art-card::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--aj-accent);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+
+.art-creative .art-card::before {
+  inset: 34% -22% -52% 46%;
+  opacity: 0.5;
+}
+
+.art-creative .art-card::after {
+  inset: 48% -30% -66% 58%;
+  opacity: 0.3;
+}
+
+.art-creative .headline-expressive {
+  margin-left: 10cqw;
+  color: var(--aj-accent);
+  font-size: 14.5cqw;
+}
+
+.art-community .art-card {
+  padding-left: 13cqw;
+  background: var(--aj-surface);
+  color: var(--aj-text);
+  font-size: 15.5cqw;
+}
+
+.art-community .art-card::before {
+  inset: 40% -14% -46% 58%;
+  color: var(--aj-accent);
+  opacity: 0.5;
+}
+
+.art-community .headline-expressive {
+  margin-block: 0.02em 0.14em;
+  color: var(--aj-accent);
 }
 
 /*
@@ -320,7 +420,7 @@
 }
 
 .home-art > *,
-.art-stage > * {
+.art > * {
   animation: art-in 600ms var(--aj-ease) backwards;
 }
 
