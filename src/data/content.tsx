@@ -10,12 +10,24 @@ export type Project = {
   tags: string[];
 };
 
+export type Experiment = {
+  title: string;
+  topic: string;
+  description: string;
+  /** Add once the experiment is public. */
+  link?: string;
+};
+
 export type TimelineItem = {
   year: string;
   role: string;
   company?: string;
   subtitle: string;
-  description: ReactNode;
+  /** One line shown on the Engineer page. */
+  summary: string;
+  /** Full details, kept for reference; not currently shown. */
+  description?: ReactNode;
+  current?: boolean;
 };
 
 export type SkillGroup = {
@@ -57,42 +69,43 @@ export const projects: Project[] = [
     link: "https://benchmark.savvix.ai/",
     tags: ["React", "Vite", "Recharts", "Vercel", "Supabase"],
   },
+  // {
+  //   title: "ATL Food Resources",
+  //   description:
+  //     "Contributing to an Atlanta website supporting access to free food resources after the end of SNAP benefits, adding new listings and improving data validation and UI flows.",
+  //   link: "https://allisonmh.github.io/food-search-2025/",
+  //   tags: ["React", "Vite", "SCSS"],
+  // },
+  // {
+  //   title: "Spotflow",
+  //   description:
+  //     "Helping global merchants accept local payments via a single integration by optimizing the Vue.js SDK with a promise-based CDN loader and performance tuning.",
+  //   link: "https://github.com/Spotflow-One/vue-spotflow-checkout/pull/30",
+  //   tags: ["Vue.js"],
+  // },
+];
+
+export const experiments: Experiment[] = [
   {
-    title: "ATL Food Resources",
-    description:
-      "Contributing to an Atlanta website supporting access to free food resources after the end of SNAP benefits, adding new listings and improving data validation and UI flows.",
-    link: "https://allisonmh.github.io/food-search-2025/",
-    tags: ["React", "Vite", "SCSS"],
+    title: "Sports Experience Lab",
+    topic: "Sport",
+    description: "Exploring fan engagement and experiences beyond the game.",
   },
   {
-    title: "Spotflow",
+    title: "Music Recommendation Lab",
+    topic: "Music",
     description:
-      "Helping global merchants accept local payments via a single integration by optimizing the Vue.js SDK with a promise-based CDN loader and performance tuning.",
-    link: "https://github.com/Spotflow-One/vue-spotflow-checkout/pull/30",
-    tags: ["Vue.js"],
+      "Exploring personalized discovery and the relationship between a listener, a song and a mood.",
   },
   {
-    title: "MORE TO COME!",
-    description: "In the lab...",
-    link: "https://github.com/aishajackson",
-    tags: [],
+    title: "MarketLens",
+    topic: "Data",
+    description:
+      "Finding a more approachable way to learn about markets through data and news.",
   },
 ];
 
 export const community: CommunityItem[] = [
-  {
-    title: "Colorwave Fellowship",
-    role: "Fellow",
-    organization: "Colorwave",
-    timeframe: "2025 — Present",
-    summary:
-      "Closing the racial wealth gap by connecting underrepresented talent with opportunities across the innovation economy.",
-    link: "https://www.thecolorwave.org/",
-    logo: {
-      src: colorwaveLogo,
-      alt: "Colorwave logo",
-    },
-  },
   {
     title: "Black Girls Code",
     role: "Technical Volunteer",
@@ -100,7 +113,7 @@ export const community: CommunityItem[] = [
     timeframe: "2024 — Present",
     summary:
       "Inspiring future technologists through playful storytelling workshops grounded in art, music, and code.",
-    link: "https://www.blackgirlscode.com/",
+    link: "https://www.wearebgc.org/",
     logo: {
       src: blackGirlsCodeLogo,
       alt: "Black Girls Code logo",
@@ -119,17 +132,39 @@ export const community: CommunityItem[] = [
       alt: "Cool Girls, Inc. logo",
     },
   },
+  {
+    title: "Colorwave Fellowship",
+    role: "Fellow",
+    organization: "Colorwave",
+    timeframe: "2025 — Present",
+    summary:
+      "Closing the racial wealth gap by connecting underrepresented talent with opportunities across the innovation economy.",
+    link: "https://www.thecolorwave.org/",
+    logo: {
+      src: colorwaveLogo,
+      alt: "Colorwave logo",
+    },
+  },
 ];
 
 export const timeline: TimelineItem[] = [
   {
-    year: "2021 - Present",
+    year: "Nov 2026 - Present",
+    role: "Senior Software Engineer",
+    company: "U.S. Soccer",
+    subtitle: "Soccer Services product team",
+    summary: "Soccer Services product team.",
+    current: true,
+  },
+  {
+    year: "2021 - Oct 2026",
     role: "Senior Software Engineer",
     company: "Warner Bros. Discovery",
     subtitle: "Media Supply Chain - HBO Max & Max",
+    summary: "Media supply chain and ad content tracking.",
     description: (
       <>
-        Developing a new <strong>Ad Content Tracking System</strong> using{" "}
+        Developed a new <strong>Ad Content Tracking System</strong> using{" "}
         <strong>React</strong>, <strong>Redux</strong>, and{" "}
         <strong>Python</strong> to streamline the receipt, management, and
         fulfillment of ads for linear play-out across all brands.
@@ -137,16 +172,33 @@ export const timeline: TimelineItem[] = [
     ),
   },
   {
-    year: "2020 - 2021",
+    year: "2018 - 2021",
     role: "Software Engineer",
     company: "Nike",
-    subtitle: "Global Pricing - Promos & Markdowns",
+    subtitle: "Global Pricing, Early in Career Rotation Program, Nike Zero",
+    summary:
+      "Global pricing, promotions and engineering rotations. Started as an intern in 2017.",
     description: (
       <>
-        Developed a <strong>React</strong> and <strong>Redux</strong> markdown
-        price optimization UI enabling global retail planners to make
-        data-driven in-season pricing decisions that maximize revenue and
-        optimize inventory flow.
+        <p>
+          Developed a <strong>React</strong> and <strong>Redux</strong> markdown
+          price optimization UI enabling global retail planners to make
+          data-driven in-season pricing decisions that maximize revenue and
+          optimize inventory flow.
+        </p>
+        <p>
+          Completed three Nike rotations building full-stack and data solutions
+          using <strong>AngularJS</strong>, <strong>NodeJS</strong>,{" "}
+          <strong>Python</strong>, and <strong>AWS</strong> — spanning
+          deployment automation, ML-powered forecasting tools, and backend
+          integrations with ServiceNow and Snowflake.
+        </p>
+        <p>
+          Developed a <strong>Python</strong>-based environment duplicator for
+          Nike Zero databases, built UI enhancements with{" "}
+          <strong>Bootstrap</strong> for a women’s coaching site, and created a
+          SharePoint site with 15 internal architecture diagrams.
+        </p>
       </>
     ),
   },
@@ -155,41 +207,13 @@ export const timeline: TimelineItem[] = [
     role: "Frontend Developer",
     company: "Oregon Labs",
     subtitle: "Freelance",
+    summary: "Freelance interfaces and prototypes for innovation projects.",
     description: (
       <>
         Contributed to multiple innovation projects using{" "}
         <strong>Vue.js</strong> and <strong>JavaScript</strong>, developing
         interactive interfaces and prototypes that enhanced user experience and
         supported rapid product experimentation.
-      </>
-    ),
-  },
-  {
-    year: "2018 - 2020",
-    role: "Software Engineer",
-    company: "Nike",
-    subtitle: "Early in Career Rotation Program",
-    description: (
-      <>
-        Completed three Nike rotations building full-stack and data solutions
-        using <strong>AngularJS</strong>, <strong>NodeJS</strong>,{" "}
-        <strong>Python</strong>, and <strong>AWS</strong> — spanning deployment
-        automation, ML-powered forecasting tools, and backend integrations with
-        ServiceNow and Snowflake.
-      </>
-    ),
-  },
-  {
-    year: "2017",
-    role: "Software Engineer Intern",
-    company: "Nike",
-    subtitle: "Nike Zero - Employee Hub",
-    description: (
-      <>
-        Developed a <strong>Python</strong>-based environment duplicator for
-        Nike Zero databases, built UI enhancements with{" "}
-        <strong>Bootstrap</strong> for a women’s coaching site, and created a
-        SharePoint site with 15 internal architecture diagrams.
       </>
     ),
   },
@@ -218,7 +242,7 @@ export const socials: SocialLink[] = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/aishajackson",
+    value: "linkedin.com/in/aishaajackson",
     href: "https://www.linkedin.com/in/aishaajackson",
   },
   {

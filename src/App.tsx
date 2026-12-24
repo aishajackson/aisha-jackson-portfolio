@@ -1,69 +1,77 @@
-import Hero from "./components/Hero/Hero";
-import ContactSection from "./components/Contact/ContactSection";
-import TimelineSection from "./components/Timeline/TimelineSection";
-import ProjectsSection from "./components/Projects/ProjectsSection";
-import CommunitySection from "./components/Community/CommunitySection";
-import { community, projects, timeline, socials } from "./data/content";
-import headshot from "./assets/headshot.jpg";
-import "./App.css";
-import { useTheme } from "./context/ThemeContext";
+import CommunityContent from "./components/Community/CommunityContent";
+import CreativeContent from "./components/Creative/CreativeContent";
+import EngineerContent from "./components/Engineer/EngineerContent";
+import Home from "./components/Perspective/Home";
+import PerspectiveArt from "./components/Perspective/PerspectiveArt";
+import PerspectiveSpread from "./components/Perspective/PerspectiveSpread";
+import PortfolioShell from "./components/Shell/PortfolioShell";
+import courtPhoto from "./assets/art/court.webp";
+import handsPhoto from "./assets/art/hands.webp";
+import turntablePhoto from "./assets/art/turntable.webp";
+import { community, experiments, projects, timeline } from "./data/content";
+import { perspectives } from "./data/perspectives";
+import { usePerspective } from "./hooks/usePerspective";
 
 function App() {
-  const { isDarkMode, toggleTheme } = useTheme();
+  const { perspective, engineerTab, navigate, selectEngineerTab } =
+    usePerspective();
 
   return (
-    <div className="app">
-      <div className="orb orb-one" aria-hidden="true" />
-      <div className="orb orb-two" aria-hidden="true" />
-      <div className="app-wrapper">
-        <header className="app-header">
-          <div className="branding">
-            <span className="logo-pill" aria-hidden="true">
-              AJ
-            </span>
-            <div>
-              <p className="brand-name">Aisha Jackson</p>
-              <p className="brand-tagline">
-                Bridging creativity, code, and community.
-              </p>
-            </div>
-          </div>
-
-          <nav className="app-nav">
-            <a href="#projects">Projects</a>
-            <a href="#community">Community</a>
-            <a href="#timeline">Timeline</a>
-            <a href="#contact">Contact</a>
-          </nav>
-
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={`Activate ${isDarkMode ? "light" : "dark"} mode`}
-          >
-            <span className="theme-icon" aria-hidden="true">
-              {isDarkMode ? "🌞" : "🌙"}
-            </span>
-            <span>{isDarkMode ? "Light" : "Dark"}</span>
-          </button>
-        </header>
-
-        <main className="app-main">
-          <Hero headshot={headshot} />
-          <ProjectsSection projects={projects} />
-          <CommunitySection community={community} />
-          <TimelineSection timeline={timeline} />
-          <ContactSection socials={socials} />
-        </main>
-
-        <footer className="app-footer">
-          <p>
-            © {new Date().getFullYear()} Aisha Jackson. All Rights Reserved.
-          </p>
-        </footer>
-      </div>
-    </div>
+    <PortfolioShell perspective={perspective} onNavigate={navigate}>
+      {perspective === "home" && (
+        <Home
+          perspective={perspectives.home}
+          currentRole={timeline.find((item) => item.current)}
+        />
+      )}
+      {perspective === "engineer" && (
+        <PerspectiveSpread
+          perspective={perspectives.engineer}
+          art={
+            <PerspectiveArt
+              variant="engineer"
+              photo={courtPhoto}
+              caption="Sport · Concept imagery"
+            />
+          }
+        >
+          <EngineerContent
+            timeline={timeline}
+            projects={projects}
+            tab={engineerTab}
+            onTabChange={selectEngineerTab}
+          />
+        </PerspectiveSpread>
+      )}
+      {perspective === "creative" && (
+        <PerspectiveSpread
+          perspective={perspectives.creative}
+          art={
+            <PerspectiveArt
+              variant="creative"
+              photo={turntablePhoto}
+              caption="Music · Concept imagery"
+            />
+          }
+        >
+          <CreativeContent experiments={experiments} />
+        </PerspectiveSpread>
+      )}
+      {perspective === "community" && (
+        <PerspectiveSpread
+          perspective={perspectives.community}
+          art={
+            <PerspectiveArt
+              variant="community"
+              photo={handsPhoto}
+              caption="Connection · Concept imagery"
+            />
+          }
+        >
+          <CommunityContent community={community} />
+        </PerspectiveSpread>
+      )}
+    </PortfolioShell>
   );
 }
 

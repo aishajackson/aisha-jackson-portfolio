@@ -1,0 +1,103 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-800-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/playfair-display-italic-500-latin.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+/* Registered as colors so a theme change interpolates every token together. */
+@property --aj-canvas {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e8dfd0;
+}
+
+@property --aj-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #24221d;
+}
+
+@property --aj-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #514a40;
+}
+
+@property --aj-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a93622;
+}
+
+@property --aj-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dbceba;
+}
+
+@property --aj-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(36 34 29 / 27%);
+}
+
+:root {
+  --aj-canvas: #e8dfd0;
+  --aj-text: #24221d;
+  --aj-muted: #514a40;
+  --aj-accent: #a93622;
+  --aj-surface: #dbceba;
+  --aj-line: rgb(36 34 29 / 27%);
+  --aj-font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --aj-font-expressive: "Playfair Display", Georgia, serif;
+  --aj-font-body: "DM Sans", system-ui, sans-serif;
+  --aj-ease: cubic-bezier(0.22, 0.75, 0.2, 1);
+  transition-property: --aj-canvas, --aj-text, --aj-muted, --aj-accent,
+    --aj-surface, --aj-line;
+  transition-duration: 500ms;
+  transition-timing-function: var(--aj-ease);
+}
+
+:root[data-perspective="engineer"] {
+  --aj-canvas: #1d3b9b;
+  --aj-text: #fff3db;
+  --aj-muted: #e2e7ff;
+  --aj-accent: #f1c75f;
+  --aj-surface: #173281;
+  --aj-line: rgb(255 243 219 / 31%);
+}
+
+:root[data-perspective="creative"] {
+  --aj-canvas: #963b2b;
+  --aj-text: #fff0d9;
+  --aj-muted: #f7dfce;
+  --aj-accent: #f5cf82;
+  --aj-surface: #832f22;
+  --aj-line: rgb(255 240 217 / 34%);
+}
+
+:root[data-perspective="community"] {
+  --aj-canvas: #344b3b;
+  --aj-text: #fff0da;
+  --aj-muted: #e4ead8;
+  --aj-accent: #e2c66c;
+  --aj-surface: #2a3f31;
+  --aj-line: rgb(255 240 218 / 32%);
+}
