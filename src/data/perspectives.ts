@@ -14,7 +14,7 @@ export const perspectives: Record<PerspectiveId, Perspective> = {
     id: "home",
     path: "/",
     documentTitle: "Aisha Jackson",
-    eyebrow: "Creative technologist · Atlanta",
+    eyebrow: "Engineer · Creative technologist · Atlanta",
     headline: ["Aisha", "Jackson."],
     intro:
       "I build digital experiences where technology, creativity and community meet.",
