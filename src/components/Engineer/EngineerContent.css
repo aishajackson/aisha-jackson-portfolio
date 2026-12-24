@@ -1,0 +1,82 @@
+.tabs {
+  display: flex;
+  gap: 28px;
+  margin-top: 20px;
+  border-bottom: 1px solid var(--aj-line);
+}
+
+.tabs button {
+  min-height: 48px;
+  margin-bottom: -1px;
+  border-bottom: 4px solid transparent;
+  color: var(--aj-muted);
+  font-size: 15px;
+  font-weight: 700;
+  transition: border-color 200ms var(--aj-ease);
+}
+
+.tabs button:hover {
+  border-color: var(--aj-line);
+}
+
+.tabs button[aria-selected="true"] {
+  border-color: var(--aj-accent);
+  color: var(--aj-text);
+}
+
+.career {
+  margin-top: 28px;
+}
+
+.career li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  margin-left: 4px;
+  padding: 0 0 40px 22px;
+  border-left: 1px solid var(--aj-line);
+}
+
+.career li:last-child {
+  padding-bottom: 0;
+}
+
+.career li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 20px 22px;
+  border-top: 1px solid var(--aj-line);
+}
+
+.career li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--aj-accent);
+  border-radius: 50%;
+  background: var(--aj-canvas);
+}
+
+.career .is-current::before {
+  background: var(--aj-accent);
+}
+
+.spread-content .item-role {
+  color: var(--aj-text);
+  font-weight: 600;
+}
+
+.entries .item-meta {
+  font-size: 13px;
+}
+
+.tabs + [role="tabpanel"] + [role="tabpanel"] .entries {
+  margin-top: 8px;
+}
+
+.tabs + [role="tabpanel"] + [role="tabpanel"] .entries li:first-child {
+  border-top: 0;
+}

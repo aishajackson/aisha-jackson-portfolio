@@ -1,17 +1,18 @@
 # Aisha Jackson — Creative Engineering Portfolio
 
-This is my personal site built with React + Vite. It curates recent experiments, mentorship work, and a condensed journey timeline in one playful, responsive layout. The project highlights:
+This is my personal site built with React + Vite. It has a home page and three perspectives, each with its own full-page color theme:
 
-- **Featured experiments** with edge-hover scrolling to browse case studies.
-- **Community flip-cards** that reveal highlights and outbound links.
-- **Timeline badges** that pair branded logos with rich descriptions (supports inline emphasis via JSX).
-- Light/dark theming persisted to `localStorage`.
+- `/engineer`: career history and selected builds
+- `/creative`: personal experiments
+- `/community`: organizations and volunteer roles
+
+The design is described in [the design spec](docs/design/aisha-in-layers-design-spec.md).
 
 ## Tech Stack
 
 - [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - [Vite](https://vitejs.dev/) dev server + build
-- CSS (single `App.css`) with custom animations and cards
+- Plain CSS with custom properties, and self-hosted fonts
 
 ## Getting Started
 
@@ -33,14 +34,16 @@ pnpm run dev      # starts Vite on http://localhost:5173
 
 ```
 src/
-├── assets/                 # Images + logos
-├── components/             # Section-level React components
-├── data/content.tsx        # Centralized content + type exports
-├── App.tsx                 # Page shell + theme handling
-└── App.css                 # Shared styles, animations, layout
+├── assets/                 # Images, logos + fonts
+├── components/             # Shell, perspective pages + shared pieces
+├── data/content.tsx        # Career, builds, community + social content
+├── data/perspectives.ts    # Paths, headlines + intros for each page
+├── hooks/                  # URL-based perspective routing
+├── styles/theme.css        # Font faces + color tokens per perspective
+└── App.tsx                 # Chooses the page for the current URL
 ```
 
-All data (projects, community work, socials, timeline) lives in `src/data/content.tsx`. Components import from that file, so you can update content or add new sections without touching the UI logic.
+Career, builds, community and social content lives in `src/data/content.tsx`; page headlines and intros live in `src/data/perspectives.ts`.
 
 ## Deployment
 
